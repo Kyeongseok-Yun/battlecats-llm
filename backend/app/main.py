@@ -5,7 +5,8 @@ from fastapi import FastAPI # fastapi 라이브러리 안에 있는 FastAPI 라�
 from fastapi.middleware.cors import CORSMiddleware # CORS 허용
 from pydantic import BaseModel # pydantic 라이브러리 안에 있는 BaseModel 이라는 것을 가지고 오겠다, 요청/응답 데이터 검증
 from dotenv import load_dotenv
-import os
+from sqlalchemy import create_engine, text # SQLAlchemy 에서 DB 연결을 만들 때 사용하는 함수, SQL문 실행을 위한 text 함수 import
+import os # 환경 변수에 저장된 값을 읽기 위해 os 사용
 import logging # 로그 출력을 위한 Python 기본 라이브러리
 
 logging.basicConfig(level=logging.INFO) # INFO 레벨 이상의 로그를 출력하도록 설정
@@ -14,6 +15,18 @@ logger = logging.getLogger(__name__) # 현재 파일(main.py)용 로거 객체 �
 load_dotenv() # .env파일 로드, 내용 읽기
 api_key = os.getenv("OPENAI_API_KEY") # 파이썬에서 꺼냄
 print("API KEY : ", api_key)
+
+database_url = os.getenv("DATABASE_URL") # .env 파일에 있는 DATABASE_URL 값을 가져옴
+print("DB URL:", database_url)
+engine = create_engine(database_url) # SQLAlchemy 엔진 생성 => 실제 DB 연결을 관리하는 객체 생성
+
+try: # 실제 DB와 연결 시도
+    with engine.connect() as connection: #실제 DB에 접속하는 순간
+        result = connection.execute(text("SELECT 1")) # 간단한 쿼리 실행, text는 문자열 SQL을 SQLAlchemy에서 안전하게 실행하기 위한 래퍼
+        print("DB 연결 성공 : ", result.scalar()) # 결과값 출력
+
+except Exception as e: # 예외 발생 시 처리
+    print("DB 연결 실패 : ",e)
 
 app = FastAPI() # FastAPI 객체를 하나 생성하여, app이라는 변수 안에 저장한다. FastAPI의 서버 본체이다. 여기서 app은 어떤 요청을 받고 응답할지 관리하는 객체가 됨
 
