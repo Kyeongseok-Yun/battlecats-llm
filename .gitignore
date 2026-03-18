@@ -1,0 +1,33 @@
+# ========================
+# Backend (FastAPI)
+# ========================
+backend/.env
+backend/.venv
+backend/__pycache__/
+backend/*.pyc
+
+# ========================
+# Frontend (React + Vite)
+# ========================
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.*
+
+# ========================
+# Python 공통
+# ========================
+**/__pycache__/
+**/*.pyc
+
+# ========================
+# IDE / Editor
+# ========================
+**/.idea/
+**/.vscode/
+
+# ========================
+# OS / 기타
+# ========================
+.DS_Store
+*.log
